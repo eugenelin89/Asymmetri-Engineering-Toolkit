@@ -2,9 +2,27 @@
 
 A reviewable distribution of [Matt Pocock’s skills](https://github.com/mattpocock/skills) for Codex. The initial baseline contains the 20 engineering and 7 productivity skills from the upstream 1.3.2 plugin. See [the lock file](skills.lock.json) for the approved revision, source paths and per-file SHA-256 digests.
 
-**Status** · Repository discovery passed on Linux. [Experiment 005B](experiments/005B.md) tracks live invocation separately. A passing GitHub check means the static tests passed. It does not certify a Cloud, Desktop or CLI client.
+## Personal plugin
 
-## Try the toolkit
+[Download the current plugin](https://github.com/eugenelin89/Asymmetri-Engineering-Toolkit/releases/latest) from **Assets**. Choose the versioned Asymmetri Engineering ZIP and keep it compressed. GitHub's automatic source archives contain the repository instead of the import layout.
+
+On the web, open Plugins and use the existing plugin's update option if available. For a first import, use Add ZIP file or Upload plugin archive, then connect if prompted. Check the account and workspace before importing a second copy. Open a fresh Cloud conversation. The [experiment log](experiments/README.md) explains how to test explicit selection separately from registry discovery. The seven-skill pilot passed availability checks and one interview workflow. The expanded package needs its own client test.
+
+### Build and release
+
+From a reviewed checkout, use Python 3.9+ and Git.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m scripts.package_plugin
+(cd dist && sha256sum -c *.zip.sha256)
+```
+
+On macOS use `shasum -a 256 -c` in place of `sha256sum -c`. The builder verifies the lock, preserves all listed skill files, includes both licenses and writes a deterministic ZIP plus a checksum in `dist/`. It never runs skill scripts. Use the checksum matching your version.
+
+[Verification](.github/workflows/verify.yml) builds a test package on PRs and main. To publish, change [VERSION](VERSION) to a new major.minor.patch number on main after reviewing the locked sources. [Release](.github/workflows/release.yml) tests, builds, creates the tag and GitHub Release, then downloads and compares both assets. Manual runs on main support retries. Existing releases are never overwritten. Use a fresh version for corrections. For rollback, retrieve a known good release and check its digest before reimporting where supported. The daily check proposes source changes only. Installed copies do not receive updates from this workflow.
+
+## Repository and CLI usage
 
 1. Check out this repository, open a task rooted in it and record the checkout SHA. Inspect the skills in the composer if available. A chat opened before checkout may have an older skill list.
 2. Follow the [read-only live check](experiments/005B.md). For everyday use, select the repository skill explicitly. Start with `grill-me` for an interview or `tdd` for test design.

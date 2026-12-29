@@ -16,3 +16,4 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/toolkit.py verify
       - run: python3 -m unittest discover -s tests -v
+      - run: python3 -m scripts.package_plugin
