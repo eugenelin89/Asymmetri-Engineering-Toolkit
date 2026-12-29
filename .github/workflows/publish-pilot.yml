@@ -1,0 +1,33 @@
+name: Publish Asymmetri Engineering v0.1.0
+on:
+  push:
+    branches: [release/v0.1.0]
+    paths: [.github/workflows/publish-pilot.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'eugenelin89/Asymmetri-Engineering-Toolkit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify pinned archive, publish and check download
+        run: |
+          set -euo pipefail
+          file=Asymmetri-Engineering-0.1.0.zip
+          digest=ea073de2af323935db470d4aeb60f93148ceb387bbc9e67cb7a81cf0c525ec1f
+          gh api "repos/$GH_REPO/git/blobs/17bfeb2e7c500cc6412876555315b7af137ef677" --jq .content | base64 --decode > "$file"
+          echo "$digest  $file" | sha256sum --check
+          unzip -t "$file"
+          gh release create v0.1.0 "$file" --target df43319b13009409e7e9c44ddc5be2642606d6c7 \
+            --title "Asymmetri Engineering v0.1.0" \
+            --notes "Download **$file** under Assets for the seven-skill pilot. The source archives contain the full toolkit.
+
+          Includes Matt Pocock’s tdd, codebase-design, wait-what, grill-me, grilling, grill-with-docs and domain-modeling skills from mattpocock/skills at 558baad362af1352fb24c7998d758ba15ed8d581. MIT license included. Native Cloud registration is still under evaluation.
+
+          SHA-256: $digest"
+          gh release download v0.1.0 --pattern "$file" --dir check
+          cmp "$file" "check/$file"
