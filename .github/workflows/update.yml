@@ -1,0 +1,40 @@
+name: Check Pocock skills
+on:
+  schedule:
+    - cron: '17 14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/update.yml]
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: pocock-update
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Compare, stage and verify upstream data
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/toolkit.py verify
+          git clone --no-checkout --depth 1 https://github.com/mattpocock/skills.git "$RUNNER_TEMP/upstream"
+          python3 scripts/toolkit.py sync "$RUNNER_TEMP/upstream" > "$RUNNER_TEMP/report.md"
+          python3 -m unittest discover -s tests -v
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          if ! git diff --quiet -- skills.lock.json; then
+            echo "CANDIDATE=$(git -C "$RUNNER_TEMP/upstream" rev-parse HEAD)" >> "$GITHUB_ENV"
+          fi
+      - name: Propose update for human review
+        if: env.CANDIDATE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/propose.sh
