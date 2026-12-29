@@ -15,6 +15,7 @@
 | [005C](005C-005D.md#005c) | Can a personal plugin supply skills? | Seven available across two discovery methods |
 | [005D](005C-005D.md#005d) | Can an explicit skill delegate? | Interview started using the shared dependency |
 | [005E](005E.md) | Can all approved skills ship together? | Reproducible package. Client acceptance tracked separately |
+| [005F](005F.md) | Did the in-place upgrade retain identity and expected Cloud visibility? | Yes, 11/11 visible. Explicit selection and execution outside scope |
 
 ## Proposed workflow
 

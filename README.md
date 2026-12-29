@@ -6,7 +6,7 @@ A reviewable distribution of [Matt Pocock’s skills](https://github.com/mattpoc
 
 [Download the current plugin](https://github.com/eugenelin89/Asymmetri-Engineering-Toolkit/releases/latest) from **Assets**. Choose the versioned Asymmetri Engineering ZIP and keep it compressed. GitHub's automatic source archives contain the repository instead of the import layout.
 
-On the web, open Plugins and use the existing plugin's update option if available. For a first import, use Add ZIP file or Upload plugin archive, then connect if prompted. Check the account and workspace before importing a second copy. Open a fresh Cloud conversation. The [experiment log](experiments/README.md) explains how to test explicit selection separately from registry discovery. The seven-skill pilot passed availability checks and one interview workflow. The expanded package needs its own client test.
+On the web, open Plugins and open the existing plugin and choose **Edit → ••• beside Save and publish → Upload new version** when available. Select the release ZIP, save if prompted and reconnect if disconnected. For a first import, use Add ZIP file or Upload plugin archive, then connect if prompted. Check the account and workspace before importing a second copy. Open a fresh Cloud conversation. The [experiment log](experiments/README.md) explains how to test explicit selection separately from registry discovery. The seven-skill pilot passed availability checks and one interview workflow. [005F](experiments/005F.md) confirmed that the upgrade retained the original identity and all 11 expected model-visible entries. Explicit selection of the other 16 in the expanded release remains unverified.
 
 ### Build and release
 
